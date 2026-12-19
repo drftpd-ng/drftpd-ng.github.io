@@ -15,7 +15,7 @@ FILLED-for.bob-Another.Release.Name-GRP
 
 - `SITE REQUEST <name>` creates the directory `REQUEST-by.<user>-<name>` in the request directory and records the request (who, what, when). It counts against the weekly allowance of the user.
 - Somebody uploads the release into that directory.
-- `SITE REQFILLED <name>` renames the directory to `FILLED-for.<requester>-<name>`. It is announced on IRC, and the filler is counted in the user's request statistics.
+- `SITE REQFILLED <name>` renames the directory to `FILLED-for.<requester>-<name>`. It is announced on IRC, and the users who uploaded the request are counted in their request statistics (`+1 REQUESTSFILLED`); see [Filling a request](#filling-a-request).
 - `SITE REQDEL <name>` deletes the request and its directory. Users can delete their own requests. Deleting the requests of others needs the `request.deleteOthers` permission (siteop by default).
 - `SITE REQUESTS` lists the open requests.
 
@@ -35,9 +35,24 @@ When a user is deleted (`SITE DELUSER`), the requests of that user are deleted w
 | `request.weekexempt` | empty | Users who are not limited by `request.weekmax`. Permission syntax as in [Permissions](Permissions.md), for example `=siteop`. |
 | `request.weekdecrease` | `false` | Give the allowance back when a request is deleted with `SITE REQDEL`. |
 | `request.deny.1` | `[^\\p{ASCII}]` | A regular expression. A request name is refused if the expression is found in it. The default refuses any non-ASCII character. Add `request.deny.2`, `request.deny.3`, ... for more patterns (numbered without gaps). |
+| `reqfilled.credit` | `uploaders` | Who is credited when a request is filled: `uploaders` or `runner`, see [Filling a request](#filling-a-request). Any other value is logged as a warning and `uploaders` is used. |
+| `reqfilled.minsize` | `1MiB` | Smallest size the request directory must hold to be filled. Digits with an optional unit (`K`, `M`, `G`, `T` are 1000-based; `KiB`, `MiB`, `GiB`, `TiB` are 1024-based), from 1 byte to 1TiB. Empty files and files still being uploaded do not count. A bad value is logged as a warning and the default is used. |
 | `reqfilled.prefix` | `FILLED-for.` | Prefix of the directory name of a filled request. |
 | `request.prefix` | `REQUEST-by.` | Prefix of the directory name of an open request. |
 | `request.dateformat` | `yyyy-MM-dd @ HH:mm` | Date format used in the `SITE REQUESTS` listing. |
+
+### Filling a request
+
+With `reqfilled.credit=uploaders` (the default), any user allowed to run `SITE REQFILLED` can fill a request, and the credit goes to the users who uploaded the files, not to the user who runs the command.
+
+- The files that count are not empty, not being uploaded, and are in the request directory or its sub directories. Together they must add up to `reqfilled.minsize`.
+- Each uploader whose own files add up to `reqfilled.minsize` gets `+1 REQUESTSFILLED`. Users that no longer exist get nothing. If no uploader qualifies, the fill is refused. The reply lists the credited users.
+- If the [Zipscript](Zipscript.md) plugin is installed and the release has `.sfv` files, only files listed in an SFV with a matching CRC count, and every SFV must be complete. The fill is refused when an SFV is incomplete (the reply names the directory), when an `.sfv` is still being uploaded, or when an SFV cannot be read yet (try again later). One SFV is read per directory, the first finished `.sfv`.
+- An SFV is only trusted when the owner of the `.sfv` file uploaded more than half of the bytes of the files it lists that are there, and more than half of the bytes of the files of its directory. An SFV that is not trusted is ignored, as if the directory had no `.sfv`: it does not block the fill and does not narrow the files that count. The reply has one line for each ignored SFV, with its directory and the reason. This stops a fake `.sfv` uploaded first from blocking a fill or taking the credit.
+- Without an SFV, or without the zipscript plugin, only the sizes are checked.
+- Users matching `request.fill.override` (set in the `SITE REQFILLED` command definition) can force a fill: the SFV checks are skipped and nobody has to qualify (then nobody is credited). `reqfilled.minsize` still applies to the total.
+
+With `reqfilled.credit=runner`, the user who runs the command gets the credit and must own at least `reqfilled.minsize` of the files (with `request.fill.override`: of all the files). SFV files are not checked.
 
 ### Per command settings
 

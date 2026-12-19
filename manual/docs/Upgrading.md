@@ -47,4 +47,20 @@ The same fallback applies to the main and plugin config files: `config/master.co
 
 With Docker, `initconfig` copies new defaults with `cp -rn`, which never overwrites existing files. Compare your mounted `config` against `config.dist` in the new image after each upgrade. See [Docker](Docker.md).
 
+### Invalid `master.ip` / `bind.ip` stop the master / slave
+
+A `master.ip` (`master.conf`) or `bind.ip` (`slave.conf`) that is set but cannot be resolved (a typo for example) used to fall back silently to every interface. It now stops the master or the slave at startup, with an error that names the key and the value. Fix the value, or comment the line out to use all interfaces. `master.ip` is read once at startup: a change reloaded with `SITE RELOAD` is logged as needing a restart.
+
+### IMDB: set `omdb.apikey`
+
+IMDB blocks requests from most servers, so the IMDB plugin found nothing on many sites. Set `omdb.apikey` in `config/plugins/imdb.conf` to take the data from OMDb. `SITE IMDB` / `!imdb` needs it. `url.search` is no longer read and can be removed. Votes are now exact, so check the `Votes` conditions of your Autonuke `IMDB` rules. If you use your own themes, add the keys `notfound.nosearch` and `notfound.busy` from `imdb.theme.default` (ftp and irc). See [IMDB and TVMaze](IMDB-and-TVMaze.md).
+
+### `SITE REQFILLED` credits the uploaders
+
+The credit for a filled request goes to the users who uploaded it, not to the user who runs the command, and an SFV is only trusted when its uploader also uploaded the release. The new option `reqfilled.credit=runner` in `request.conf` keeps the old behaviour. If you use your own request themes, copy the new keys from the `.default` files (missing keys are taken from them). See [Requests](Requests.md).
+
+### `SITE SPEEDTEST` and slaves behind NAT
+
+`SITE SPEEDTEST` now locates a slave with a private address from the nearest speedtest.net server. If you set `pasv_addr` on a slave only for the speed test, remove it (`SITE SLAVE <name> UNSET pasv_addr`) or set it back to what your clients need. See [Speedtest](Speedtest.md).
+
 See also the `CHANGELOG.txt` and `MAJORCHANGES.txt` in the source tree, and [Building from Source](Building-from-Source.md).

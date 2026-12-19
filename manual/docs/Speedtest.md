@@ -67,7 +67,7 @@ server.selection=geo
 
 `server.selection`:
 
-- `geo`: the master downloads the full list of speedtest.net servers, finds where the slave is (a lookup on ipinfo.io using the slave's PASV address, then saved on the slave as `lat` and `lon`) and uses the closest servers by distance.
+- `geo`: the master downloads the full list of speedtest.net servers, finds where the slave is and uses the closest servers by distance. For a slave with a public address the location comes from a lookup on ipinfo.io using the slave's PASV address, and is saved on the slave as `lat` and `lon`. For a slave behind NAT (private address) the slave asks speedtest.net for its nearest server and the position of that server is used. That position is kept in memory only, not in `lat` and `lon`: it is asked again after a master restart or with `SITE SPEEDTEST <slavename> -update`. If the slave cannot answer later, the last position found since the master started is used. A slave that does not answer the nearest-server request within 30 seconds is set offline.
 - `slave`: each slave asks speedtest.net directly for the servers closest to it. The slave needs outbound HTTPS access to `www.speedtest.net`. If a slave cannot give a list, the master falls back to `geo` for it.
 
 You can override this for one slave:
@@ -80,7 +80,14 @@ SITE SLAVE <slavename> UNSET speedtest.selection
 
 `UNSET` makes the slave follow `server.selection` again. Any other value is ignored with a warning. A test server id given in `SITE SPEEDTEST` is always looked up in the full server list, in every mode.
 
-If the location lookup for a slave fails, set its public address by hand: `SITE SLAVE <slavename> SET pasv_addr <public ip>` (see [Adding Slaves](Adding-Slaves.md)).
+`lat` and `lon` set by hand win over the looked-up position, unless `-update` is used on a slave with a public address: the ipinfo.io result then replaces them. If the location lookup for a slave fails, set its position by hand:
+
+```
+SITE SLAVE <slavename> SET lat 48.8566
+SITE SLAVE <slavename> SET lon 2.3522
+```
+
+Do not set `pasv_addr` to a public IP just for the speed test: clients connect to `pasv_addr` for passive transfers, and a slave behind NAT is usually not reachable there.
 
 ### Slave config
 
