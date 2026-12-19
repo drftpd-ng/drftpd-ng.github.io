@@ -48,7 +48,7 @@ master.port=2121
 #bind.ip=xxx.xxx.xxx.xxx
 ```
 
-If the range is missing or invalid, the slave logs `Unable to read port range from config` and falls back to a random OS port. With a range, the slave picks a random port inside it and moves on to the next free one if it is in use. A very small range can run out under load (`PortRange exhausted`), so give each slave a generous range. `bind.ip` makes the slave bind its data sockets (and its connection to the master) to one address, useful on multi-homed hosts.
+If the range is missing or invalid, the slave logs `Unable to read port range from config` and falls back to a random OS port. With a range, the slave picks a random port inside it and moves on to the next free one if it is in use. A very small range can run out under load (`PortRange exhausted`), so give each slave a generous range. `bind.ip` makes the slave bind its data sockets (and its connection to the master) to one address, useful on multi-homed hosts. A `bind.ip` that is set but cannot be resolved stops the slave at startup (it does not fall back to all interfaces); the same holds for `master.ip` on the master, which is also read once at startup, so changing it needs a restart.
 
 ## Passive mode and PRET
 

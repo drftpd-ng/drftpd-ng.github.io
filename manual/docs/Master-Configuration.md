@@ -32,7 +32,7 @@ Every configuration file ships as `NAME.conf.dist` (and the plugin ones in `conf
 | --- | --- | --- |
 | `master.bindport` | `1099` | TCP port where the master listens for slave connections. Slaves use the same number as `master.bindport` in their `slave.conf` |
 | `master.port` | `2121` | TCP port where the master listens for FTP clients |
-| `master.ip` | not set (all interfaces) | The IP address to bind the FTP port to. Leave it commented out to listen on all interfaces. It must be a valid address, otherwise a warning is logged and all interfaces are used |
+| `master.ip` | not set (all interfaces) | The IP address to bind the FTP port to. Leave it commented out (or empty) to listen on all interfaces. It must be a valid address: if it is set but cannot be resolved, the master stops at startup with an error that names the key and the value, instead of listening on every interface. It is read once at startup; a change made with `SITE RELOAD` is only logged as needing a restart |
 | `ident.lookup.timeout` | `2000` | Milliseconds to wait for the ident answer (port 113) of a connecting client, used when a host mask contains an ident (see [Users and Groups](Users-and-Groups.md)). A higher value finds more idents, but many FTP clients give up after about 5 seconds. If the key is missing or not a number, 2000 is used |
 
 Passive mode ports and addresses (`pasv_ports`, `pasv_addr`) are not set here but in `perms.conf`, see

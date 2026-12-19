@@ -26,7 +26,7 @@ master side is described on [Master Configuration](Master-Configuration.md). How
 | `master.host` | `localhost` | Host name or IP address of the master. Required |
 | `master.bindport` | `1099` | Port the master listens on for slaves. It must match `master.bindport` in the master's `master.conf`. Required |
 | `slave.timeout` | `60000` | Milliseconds the slave waits for the master before it considers the connection dead. The slave's timeout on the master side must be the same, set it with `SITE SLAVE <slavename> SET timeout <value>`. The code default is `60000` |
-| `bind.ip` | not set | Bind the slave to this IP address, useful on machines with several addresses. The connection to the master and the data connections use it. If not set, the primary address is used. An invalid address is logged and ignored |
+| `bind.ip` | not set | Bind the slave to this IP address, useful on machines with several addresses. The connection to the master and the data connections use it. If not set, the primary address is used. It must be a valid address: if it is set but cannot be resolved, the slave stops at startup with an error that names the key and the value. Comment the line out to use the primary address |
 
 The address of the slave that the master hands out in `PASV` replies is the address the slave uses to connect to the master,
 unless it is changed on the master for this slave. See [Firewalls and Passive Mode](Firewalls-and-Passive-Mode.md).

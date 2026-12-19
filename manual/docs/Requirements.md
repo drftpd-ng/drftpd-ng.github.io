@@ -4,7 +4,7 @@
 
 ## Master
 
-- **JDK 17** (Oracle JDK or OpenJDK). The root `pom.xml` compiles with `<release>17</release>`, so an older JDK cannot build it, and a JRE alone cannot build it either.
+- **JDK 17** (Oracle JDK or OpenJDK). The root `pom.xml` compiles with `<release>17</release>`, so an older JDK cannot build it, and a JRE alone cannot build it either. Run the master on Java 17: on Java 24 or later it prints a warning about `sun.misc.Unsafe` at startup. It comes from the Lucene 3 library of the search index, and later Java versions will remove that access. To hide the warning on a newer Java, add `--sun-misc-unsafe-memory-access=allow` to `JVM_OPTS` in `master.sh` / `master.bat`.
 - **Apache Maven**, to build DrFTPD.
 - **Git**, to fetch the source (you can also download a release archive from https://github.com/drftpd-ng/drftpd/releases).
 

@@ -20,16 +20,31 @@ The information is stored with the release directory, so it can be searched (see
 1. A file ending in `.nfo` (not `imdb.nfo`) is uploaded in a section listed in `race.section.N`. The same also happens when such an NFO is added to the file system in another way.
 2. The directory is put in a queue. A background worker takes one directory at a time and waits a random number of seconds (between `delay.start` and `delay.end`) before the next one.
 3. The NFO is read on a slave and searched for an IMDB link (`.../title/tt1234567`). Only the title id is used. If the NFO has no IMDB link, nothing is found.
-4. The plugin fetches the title page from the configured IMDB address, reads the data, and stores it with the directory.
+4. The plugin gets the data of the title and stores it with the directory. With `omdb.apikey` set, the data comes from the OMDb API; without it, the plugin reads the title page from the configured IMDB address (see [OMDb API key](#omdb-api-key)).
 5. The info is announced on IRC (`imdb` announce). After an NFO upload the announce waits up to 20 seconds for the lookup to finish. After a successful `SITE PRE` of a release in a listed section, the announce is sent as well, using the data stored for the release (it waits up to 20 seconds for it).
 
 Only movies are handled. If the link points to a TV show, the lookup is skipped and a warning is logged (use [TVmaze](#tvmaze) for TV).
 
 Deleting the NFO (or wiping the directory) removes the stored IMDB data.
 
-What is stored and shown: title, year, language, country, director, genres, plot, rating (shown like `7.4`), votes, runtime in minutes and the IMDB URL. Values that were not found are shown as `N|A`, or as `0`, `-` or `9999` for numbers, depending on where they are shown. The vote count is derived from an abbreviated number on the page, so it is approximate.
+What is stored and shown: title, year, language, country, director, genres, plot, rating (shown like `7.4`), votes, runtime in minutes and the IMDB URL. Values that were not found are shown as `N|A`, or as `0`, `-` or `9999` for numbers, depending on where they are shown. With OMDb the vote count is exact. When the page is read instead, it is derived from an abbreviated number, so it is approximate.
 
-Lookups depend on the layout of the IMDB web page. If IMDB changes its pages, lookups can stop working until the plugin is updated.
+Without an OMDb key, lookups depend on the layout of the IMDB web page, and IMDB blocks many servers from reading it. Set `omdb.apikey` to avoid this.
+
+## OMDb API key
+
+IMDB answers requests from servers with a bot check (HTTP 202 and an empty page), so on most sites reading the IMDB pages finds nothing: NFO links, `SITE IMDB` / `!imdb` and the [Autonuke](Autonuke.md) `IMDB` rules get no data. Set `omdb.apikey` in `imdb.conf` to use the OMDb API instead. A free key is available at https://www.omdbapi.com/apikey.aspx (1000 requests a day).
+
+- With a key, the details of a title come from `omdbapi.com` only, and `imdb.com` is not contacted. The stored values keep their usual formats.
+- Votes are the exact count. Series, episodes and games are refused, as TV shows were.
+- Answers are kept in memory by IMDB id (7 days, or 60 minutes for ids OMDb does not know), so all the releases of one movie cost one request. The cache holds 10000 entries; the oldest entry goes first.
+- At most 30 requests a minute are sent to OMDb (searches and details, cache misses only), so a burst of NFOs cannot use up the daily quota. Past that, an NFO is not looked up (it can be looked up again later) and `SITE IMDB` answers that OMDb is busy.
+- An invalid key, "Request limit reached!" or a failed request is logged once as a warning, without the key, and the movie is treated as not found. A key with characters that an API key cannot contain is logged and ignored.
+- `SITE IMDB` / `!imdb` searches OMDb (type movie), see below.
+
+Without a key, NFO links are still read from `imdb.com`, which works from some addresses. When IMDB blocks it, one warning per reload says so. `SITE IMDB` / `!imdb` needs the key: without it the command answers that the search needs `omdb.apikey`.
+
+Because the votes are now exact (before, they were thousands), check the `Votes` conditions of your Autonuke `IMDB` rules.
 
 ## Configuration
 
@@ -38,7 +53,7 @@ Lookups depend on the layout of the IMDB web page. If IMDB changes its pages, lo
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `url.base` | `https://imdb.com` | The IMDB address. Title URLs are built as `<url.base>/title/<id>`. Change this if IMDB changes its domain. |
-| `url.search` | `https://imdb.com/find?s=all&q=` | The address used by `SITE IMDB <name>` to search by name. |
+| `omdb.apikey` | not set | Your OMDb API key. See [OMDb API key](#omdb-api-key). |
 | `race.section.N` | not set | Sections where IMDB info is looked up and announced (`race.section.1=MOVIES`, `race.section.2=...`). A section here must have its own directory, not the site root. **Nothing happens unless you set at least one.** |
 | `search.release` | `false` | With `SITE IMDB`, also check whether the movie exists on the site. |
 | `search.hd.section.N` | not set | Sections that count as HD for `search.release`. |
@@ -65,7 +80,7 @@ imdbbar.enabled=true
 
 | Command (FTP / IRC) | Default permission | Description |
 |---------------------|--------------------|-------------|
-| `SITE IMDB [-v] <nameofmovie>` / `!imdb` | `*` | Search IMDB for a movie by name and show the result. `-v` gives the longer output. If `search.release` is on, it also says whether the movie exists in the HD and SD sections. |
+| `SITE IMDB [-v] <nameofmovie> [year]` / `!imdb` | `*` | Search OMDb for a movie by name (and year, when given) and show the result. Needs `omdb.apikey`. It takes the first result whose title equals the searched title (ignoring case, accents and punctuation), else the first result. `-v` gives the longer output. If `search.release` is on, it also says whether the movie exists in the HD and SD sections. |
 | `SITE CREATEIMDB [path]` / `!createimdb` | `=siteop` | Create IMDB data for all movies below the current directory (or the given path) that have an NFO. Useful for existing releases. It works through the index, so the index must be up to date. |
 | `SITE REMOVEIMDB [path]` / `!removeimdb` | `=siteop` | Remove IMDB data from all movies below the current directory or path. |
 | `SITE IMDBQUEUE` / `!imdbqueue` | `=siteop` | Show how many directories are waiting in the lookup queue. |
@@ -98,7 +113,7 @@ imdb.announce=${color}${sectioncolor}${bold}${section}${bold}${coloroff} ${color
 | File | Covers |
 |------|--------|
 | `config/themes/irc/imdb.announcer.theme` | The announce (`imdb.announce`). |
-| `config/themes/ftp/imdb.theme`, `config/themes/irc/imdb.theme` | Replies of the commands: `announce`, `announce.verbose`, `announce.release`, `notfound`, `createimdb.*`, `removeimdb.*`, `imdb.queue`. |
+| `config/themes/ftp/imdb.theme`, `config/themes/irc/imdb.theme` | Replies of the commands: `announce`, `announce.verbose`, `announce.release`, `notfound`, `notfound.nosearch`, `notfound.busy`, `createimdb.*`, `removeimdb.*`, `imdb.queue`. |
 | `config/themes/ftp/imdb.list.theme` | The bar in listings (`imdb.dir`). |
 
 The default bar: `[IMDB] ${genres} - ${rating}/10 - ${votes} Votes - ${runtime} min [IMDB]`.
