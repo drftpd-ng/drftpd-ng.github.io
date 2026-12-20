@@ -11,7 +11,7 @@ Use a tag for a stable install (replace the tag with the release you want):
 ```
 git clone https://github.com/drftpd-ng/drftpd.git
 cd drftpd
-git checkout tags/4.0.11
+git checkout tags/4.0.13
 ```
 
 Or download a release archive from https://github.com/drftpd-ng/drftpd/releases and extract it. The `master` branch is the unstable development version.

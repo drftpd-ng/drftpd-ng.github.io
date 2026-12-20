@@ -11,7 +11,7 @@ From a command prompt:
 ```
 git clone https://github.com/drftpd-ng/drftpd.git
 cd drftpd
-git checkout tags/4.0.11
+git checkout tags/4.0.13
 ```
 
 Or download and extract a release archive from https://github.com/drftpd-ng/drftpd/releases.
