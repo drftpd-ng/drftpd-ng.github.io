@@ -5,7 +5,7 @@
 ## Layout of the source tree
 
 ```
-pom.xml                  root, version 4.0.14-SNAPSHOT on master, Java release 17
+pom.xml                  root, version 4.0.15-SNAPSHOT on master, Java release 17
 src/core/common          shared code (network, SSL, config loading, extensibility annotations)
 src/core/master          the master (FTP server, VFS, user manager, commands, slave management)
 src/core/slave           the slave

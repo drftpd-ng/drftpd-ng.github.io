@@ -113,7 +113,7 @@ login_prompt ${version} https://github.com/drftpd-ng/drftpd
 ```
 
 The text of the first line the server sends to a new connection (the `220` greeting). Everything
-after the word is used, and `${version}` is replaced by the running version (for example `DrFTPD 4.0.13`). If you remove the line, the version and project address are shown.
+after the word is used, and `${version}` is replaced by the running version (for example `DrFTPD 4.0.14`). If you remove the line, the version and project address are shown.
 
 ### `max_users` and `exempt`
 

@@ -60,7 +60,7 @@ The build (`mvn install`, see [Installation (Linux)](Installation-Linux.md)) com
 | `runtime/slave/build` | the `*-slave-*.jar` and `*-common-*.jar` of the plugins that have a slave part, and the core slave jars |
 | `runtime/slave/lib` | the libraries |
 
-`master.sh` and `slave.sh` start Java with the class path `lib/*:build/*`, so every jar in `build` counts. The jar names look like `drftpd-archive-master-4.0.14-SNAPSHOT.jar` (the artifact id is `drftpd-<plugin>-master`, for example `drftpd-jobs-master`, `drftpd-speedtestnet-master`).
+`master.sh` and `slave.sh` start Java with the class path `lib/*:build/*`, so every jar in `build` counts. The jar names look like `drftpd-archive-master-4.0.15-SNAPSHOT.jar` (the artifact id is `drftpd-<plugin>-master`, for example `drftpd-jobs-master`, `drftpd-speedtestnet-master`).
 
 ### Switching a plugin off
 
