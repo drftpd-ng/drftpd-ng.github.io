@@ -11,7 +11,7 @@ Published on the GitHub Container Registry (https://github.com/drftpd-ng/drftpd/
 | Image | Content |
 |---|---|
 | `ghcr.io/drftpd-ng/drftpd:master-latest` | the master, latest tagged release |
-| `ghcr.io/drftpd-ng/drftpd:master-<tag>` | the master of one release tag, for example `master-4.0.14` |
+| `ghcr.io/drftpd-ng/drftpd:master-<tag>` | the master of one release tag, for example `master-4.0.15` |
 | `ghcr.io/drftpd-ng/drftpd:slave-latest` | a slave, latest tagged release |
 | `ghcr.io/drftpd-ng/drftpd:slave-<tag>` | a slave of one release tag |
 

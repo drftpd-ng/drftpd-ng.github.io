@@ -55,6 +55,19 @@ A `master.ip` (`master.conf`) or `bind.ip` (`slave.conf`) that is set but cannot
 
 IMDB blocks requests from most servers, so the IMDB plugin found nothing on many sites. Set `omdb.apikey` in `config/plugins/imdb.conf` to take the data from OMDb. `SITE IMDB` / `!imdb` needs it. `url.search` is no longer read and can be removed. Votes are now exact, so check the `Votes` conditions of your Autonuke `IMDB` rules. If you use your own themes, add the keys `notfound.nosearch` and `notfound.busy` from `imdb.theme.default` (ftp and irc). See [IMDB and TVMaze](IMDB-and-TVMaze.md).
 
+### Permission checks (4.0.15 and later)
+
+4.0.15 is a security release, upgrade as soon as possible. The configuration does not change, but some commands that worked before can now be refused:
+
+- `SITE RESCAN` only deletes or renames the bad files that the user may delete or rename.
+- `RETR` and `STOR` must name the same file as the `PRET` before them, otherwise the answer is 503.
+- A group admin can no longer change a siteop or another group admin of the same group.
+- `RNTO` and `SITE LINK` refuse names that contain `/`, `\` or `*` (553). For `SITE LINK`, change to the directory first; the target can still be a path.
+
+### Slave day, week and month counters (4.0.15 and later)
+
+The transfer counters of the slaves are reset at the start of each day, week and month. Before, they only grew, so a slave that reached a `monthlytraffic` limit stayed excluded.
+
 ### `SITE REQFILLED` credits the uploaders
 
 The credit for a filled request goes to the users who uploaded it, not to the user who runs the command, and an SFV is only trusted when its uploader also uploaded the release. The new option `reqfilled.credit=runner` in `request.conf` keeps the old behaviour. If you use your own request themes, copy the new keys from the `.default` files (missing keys are taken from them). See [Requests](Requests.md).
