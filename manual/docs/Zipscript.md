@@ -178,7 +178,7 @@ SITE RESCAN [-r] [noforce] [nodelete] [nodelete0byte] [quiet] [file/path]
 - For each file the result is printed as `OK`, `FAILED - checksum mismatch`, `FAILED - failed to checksum file`, `ZEROBYTE`, or `MISSING` / `OFFLINE` (file not on the site, or no slave online with the file). Each line shows the CRC from the SFV and from the slave.
 - After the SFV check, a rescan of a directory with `.zip` files also checks each zip's integrity (damaged zips are deleted) and re-reads the diz info, so that a corrected or late `file_id.diz` is picked up.
 
-The default permission `*` lets any logged in user run a rescan, including its file deletions. If you do not want that, change the `perms` line of `RESCAN` in the command configuration (for example to `=siteop`).
+The default permission `*` lets any logged in user run a rescan. Since 4.0.15 it only deletes or renames the files that the user may delete or rename (`delete`, `deleteown`, `rename` and `renameown` in `perms.conf`), and paths hidden with `privpath` are not found; before, it deleted bad files of every user. To limit the command itself, change the `perms` line of `RESCAN` in the command configuration (for example to `=siteop`).
 
 ## IRC announces
 

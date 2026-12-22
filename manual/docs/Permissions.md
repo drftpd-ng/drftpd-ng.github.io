@@ -109,11 +109,11 @@ path and the rule match the user, otherwise the next line is tried.
 ### `login_prompt`
 
 ```
-login_prompt DrFTPD 4.0.12-git https://github.com/drftpd-ng/drftpd
+login_prompt ${version} https://github.com/drftpd-ng/drftpd
 ```
 
 The text of the first line the server sends to a new connection (the `220` greeting). Everything
-after the word is used. If you remove the line, the version and project address are shown.
+after the word is used, and `${version}` is replaced by the running version (for example `DrFTPD 4.0.15`). If you remove the line, the version and project address are shown.
 
 ### `max_users` and `exempt`
 

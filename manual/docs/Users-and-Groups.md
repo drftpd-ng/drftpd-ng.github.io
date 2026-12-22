@@ -202,6 +202,7 @@ Group admins can use the commands whose `perms` contain `=gadmin` (by default `S
   The ratio must lie between the group's `min_ratio` and `max_ratio`. A ratio of `0` (leech) is only
   allowed while the group has a free leech slot, that is, fewer members with ratio 0 than `leechslots`.
 - `SITE DELUSER`, `SITE PURGE`, `SITE READD`, `SITE ADDIP`, `SITE DELIP`, `SITE CHPASS` work on members of a group the user administers.
+- Since 4.0.15 none of these work on a siteop or on another group admin, even one who is a member of the group.
 
 ## Credits and ratio
 
