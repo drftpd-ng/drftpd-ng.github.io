@@ -31,6 +31,8 @@ mvn install
 
 (`mvn validate` copies the new default config files into `runtime`, `mvn clean` removes the `lib` and `build` directories there.) Afterwards check that your config files use the new options: compare your `.conf` files with the new `.conf.dist` files.
 
+If DrFTPD runs from another directory than `runtime/master` or `runtime/slave`, stop it and delete all the jars in its `lib` and `build` directories before you copy the new ones, together with the new start scripts. The version is part of the file names: jars that stay from the old version are loaded too, and the old version can then run. Since 4.0.15 the start scripts refuse to start when they find the jars of two versions, and list them.
+
 Remember that a `name.conf` file completely replaces `name.conf.dist`: when a release adds a new key to a `.dist` file, your `.conf` does not get it. Merge new options by hand.
 
 ### Command configuration files (4.0.12 and later)
