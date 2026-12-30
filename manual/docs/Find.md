@@ -150,7 +150,7 @@ An action runs on every result. `-print` and `-printf` can be used by anyone by 
 |--------|-----------|----------|--------------|
 | `-print` | none | files and dirs | prints the path |
 | `-printf` | `<format>` | files and dirs | prints the format with the values filled in, see below |
-| `-delete` | none | files | deletes the file as the user would with `DELE` and removes the credits that file earned from its uploader (size times ratio) |
+| `-delete` | none | files | deletes the file as the user would with `DELE` and, since 4.0.16, takes back the same credits and upload statistics from its uploader (nothing for a file in a nuked release) |
 | `-wipe` | none | files and dirs | wipes the file or directory (same permission checks as `SITE WIPE`) |
 | `-nuke` | `"<multiplier> <reason>"` | dirs | nukes the directory, see [Autonuke](Autonuke.md#what-a-nuke-does). The reason must be one word. A name that is already in the nukelog is refused. |
 | `-unnuke` | `[reason]` | dirs | unnukes the directory |

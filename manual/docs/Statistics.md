@@ -15,7 +15,7 @@ After each transfer it updates the user:
 
 - **Upload (`STOR`)**: the user gets credits for the bytes uploaded (bytes times the `creditcheck` ratio, by default the user's ratio), and the upload counters go up (files, bytes, time) for all-time, month, week and day.
 - **Download (`RETR`)**: the user loses credits for the bytes actually downloaded (bytes times the `creditloss` ratio, by default 1), and the download counters go up.
-- **Delete (`DELE`) of a file**: the credits and upload counters that file gave to its uploader are taken back. The bytes are only taken out of the periods (month, week, day) in which the file was uploaded, and never below zero. The same happens when the site itself removes an upload that does not match its SFV (see [Zipscript](Zipscript.md)).
+- **Delete (`DELE`) of a file**: the credits and upload counters that file gave to its uploader are taken back. The bytes are only taken out of the periods (month, week, day) in which the file was uploaded, and never below zero. The same happens with `SITE FIND -delete` (since 4.0.16) and when the site itself removes an upload that does not match its SFV (see [Zipscript](Zipscript.md)). In a nuked release nothing is taken back, because the nuke already did (since 4.0.17).
 - **Login**: the last seen time is updated and the user's login counter goes up.
 
 Before a download or upload it also enforces:

@@ -51,7 +51,7 @@ Important:
 
 ## Behaviour
 
-- **After an upload.** When a `STOR` finishes successfully (reply 226) and the file matches a block, the plugin collects the slaves: the slaves that already hold the file plus either `x.slaves`, or all online slaves minus `x.excludeSlaves`. If there are at least `nbrOfMirrors` of them, it queues a job to put the file on `nbrOfMirrors` slaves. If there are too few slaves, a warning is logged and nothing is queued.
+- **After an upload.** When a `STOR` finishes successfully (reply 226) and the file matches a block, the plugin collects the slaves: the slaves that already hold the file plus either `x.slaves`, or all online slaves minus `x.excludeSlaves`. If there are at least `nbrOfMirrors` of them, it queues a job to put the file on `nbrOfMirrors` slaves. If too few of them are online, the job is queued too and waits for a slave (since 4.0.17).
 - **SITE PRE.** When a release is pre'd (see [Site Commands](Site-Commands.md)), the waiting mirror jobs of that release are removed from the queue (running ones are left). If `pre.unmirror.time` is not `0`, the release is unmirrored that many minutes later, so a pre'd release does not keep occupying a copy on a second slave.
 - **SITE DELSLAVE.** Deleting a slave is refused while the slave is named in `x.slaves` or `x.excludeSlaves` of any block. Remove it from `mirror.conf` first and run `SITE RELOAD`.
 - Because a finished job deletes the file from slaves that are **not** in its destination list, a mirrored file ends up on exactly the slaves chosen above (see "Clean-up" in [Jobs](Jobs.md)).

@@ -70,6 +70,23 @@ IMDB blocks requests from most servers, so the IMDB plugin found nothing on many
 
 The transfer counters of the slaves are reset at the start of each day, week and month. Before, they only grew, so a slave that reached a `monthlytraffic` limit stayed excluded.
 
+### Security fixes in 4.0.16 and 4.0.17
+
+Both are security releases. Go straight to 4.0.17, it has everything of 4.0.16. Upgrade the slaves too, some of the fixes are there. What can be different afterwards:
+
+- Moving a file or directory to another directory (`RNTO`) also needs `upload` (file) or `makedir` (directory) for the new place in `perms.conf`. If a move that should work gets "530 Access denied", add such a line. See [Permissions](Permissions.md).
+- A directory can no longer be moved into itself (553).
+- `creditloss`, `creditcheck`, `creditlimit`, `nostatsup` and `nostatsdn` match the directory of the file, not the directory the user is in.
+- `SITE FIND -delete` takes back credits and upload statistics like `DELE`. Neither takes anything back in a nuked release.
+- An IP mask that can't work, such as `x@[.example.com`, is refused. A saved one matches nobody, and the log says "Ignoring the invalid IP mask": remove it with `SITE DELIP <user> <mask>`.
+- A deleted or purged user is disconnected at once.
+- Dupecheck no longer shows the path of a dupe that `privpath` hides from the user.
+
+### Other changes in 4.0.16 and 4.0.17
+
+- `path.N=/SPEEDTEST` in `speedtest.conf` no longer matches `/SPEEDTEST2`. Give every speedtest directory its own line.
+- `LIST` and `MLSD` send names with accents with the bytes the client used. If you set up a client to undo the old double conversion, put it back to its normal setting.
+
 ### `SITE REQFILLED` credits the uploaders
 
 The credit for a filled request goes to the users who uploaded it, not to the user who runs the command, and an SFV is only trusted when its uploader also uploaded the release. The new option `reqfilled.credit=runner` in `request.conf` keeps the old behaviour. If you use your own request themes, copy the new keys from the `.default` files (missing keys are taken from them). See [Requests](Requests.md).
