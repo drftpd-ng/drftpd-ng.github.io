@@ -16,7 +16,7 @@ Before a directory is created (`MKD`) or a file is uploaded (`STOR`), the plugin
 1. Looks at the `type` setting to see whether directories, files or both are checked.
 2. Skips the name if it matches the `exempt` pattern.
 3. Asks the index for entries with exactly that name, anywhere on the site.
-4. If it finds one, and the user is covered by a `dupecheck` rule for the current directory, the request is refused with the reply `400 DUPE: <path of the existing entry>`.
+4. If it finds one, and the user is covered by a `dupecheck` rule for the current directory, the request is refused with the reply `400 DUPE: <path of the existing entry>`. If `privpath` hides that entry from the user, the reply is `400 DUPE: this name is already on the site`.
 
 An existing entry only counts as a dupe if it has not been un-duped with `SITE UNDUPE` (see below). Renaming a directory or moving it is not checked.
 

@@ -113,7 +113,7 @@ login_prompt ${version} https://github.com/drftpd-ng/drftpd
 ```
 
 The text of the first line the server sends to a new connection (the `220` greeting). Everything
-after the word is used, and `${version}` is replaced by the running version (for example `DrFTPD 4.0.15`). If you remove the line, the version and project address are shown.
+after the word is used, and `${version}` is replaced by the running version (for example `DrFTPD 4.0.17`). If you remove the line, the version and project address are shown.
 
 ### `max_users` and `exempt`
 
@@ -220,6 +220,8 @@ Notes:
   against `delete`. So an owner needs a matching, permitting `deleteown` line to delete their own files, even if
   a `delete` line would allow them. Same for `renameown` and `rename`.
 - `upload` and `makedir` match the path of the item to be created. `download` matches the file.
+- Since 4.0.17, moving something to another directory (`RNFR` and `RNTO`) also needs the permission for the
+  new place: `upload` for a file, `makedir` for a directory. A new name in the same directory does not.
 - `privpath` is inverted: the rule lists the users who may see the path. For everybody else the
   path does not exist. Example: `privpath /hidden_path/ =siteop`.
 - `wipe`: who may use the `SITE WIPE` command at all is set in the command file. The `wipe` lines
@@ -327,6 +329,9 @@ The path of `hideinwho`, `msgpath` and the FXP, `dupecheck` and `denydownload` d
 
 These are provided by the statistics plugin, see [Statistics](Statistics.md). The path is matched like the glob
 directives. For each of them a line only counts when the path matches and the user passes the rule.
+
+Since 4.0.16 these lines, `nostatsup` and `nostatsdn` match the directory of the file. Before, they matched the
+directory the user was in.
 
 ### `creditcheck`
 

@@ -41,7 +41,7 @@ Each rule is a block of numbered keys. The number goes in front of the key name,
 | `N.exclude` | empty | A regular expression. Releases whose path matches it get no link. The expression has to match the whole path. |
 | `N.sectionexclude` | empty | A regular expression matched against the section name. Sections that match get no links. It only works for real sections defined in [Sections](Sections.md). |
 | `N.deleteon` | `*` | When links are deleted along with the release. A list separated by `;`. The values that have an effect are `rmd` (directory removed), `wipe` (directory wiped) and `*` (all of them). When a release is renamed, for example by a nuke, its links are updated to follow it. |
-| `N.linkname` | required | The name of the link. `${dirname}` is the name of the release and `${section}` the section name. A rule without a `linkname` is skipped. |
+| `N.linkname` | required | The name of the link. `${dirname}` is the name of the release and `${section}` the section name. A rule without a `linkname` is skipped. A link whose name is over 255 bytes is not created, with a warning in the log. |
 | `N.addparentdir` | empty | A regular expression for directory names such as `CD1` or `Sample` that are subdirectories of a release (see below). |
 
 `addparentdir` handles releases with subdirectories (CD1, CD2, ...): if the directory name matches, the link name is made from the last two parts of the path joined by a dash, so `/section/rls1/cd1` gets the name `(incomplete)-rls1-cd1`. For a rule with `dirname=%` the link is also placed in the parent of the release rather than inside it.

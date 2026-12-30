@@ -25,7 +25,7 @@ path.1=/SPEEDTEST
 
 | Key | Meaning |
 |-----|---------|
-| `path.N` | a path in the virtual file system. Any directory at or below it is a speedtest directory. `N` = 1, 2, 3, ... without gaps. Nothing is configured by default. |
+| `path.N` | a path in the virtual file system. Any directory at or below it is a speedtest directory. Since 4.0.16 `/SPEEDTEST` no longer matches `/SPEEDTEST2`: give each directory its own line. `N` = 1, 2, 3, ... without gaps. Nothing is configured by default. |
 
 The directory must exist and users need permission to upload there (see [Permissions](Permissions.md) and [Sections](Sections.md)). Files uploaded in these paths are deleted after the transfer, whether it worked or not, so do not use a real section.
 

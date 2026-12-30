@@ -214,7 +214,8 @@ Group admins can use the commands whose `perms` contain `=gadmin` (by default `S
   download is refused with "Not enough credits" if the user has fewer credits than the file costs.
 - A user with ratio 0 is a leech: downloads never cost credits (even if a `creditloss` line is set) and they
   never get "Not enough credits".
-- Deleting an uploaded file (`DELE`) takes back the credits and the upload stats it earned.
+- Deleting an uploaded file (`DELE`, `SITE FIND -delete`) takes back the credits and the upload stats it
+  earned. In a nuked release it takes back nothing, because the nuke already did.
 - `creditlimit` lines in `perms.conf` cap the bytes a user may transfer per day, week, month or in total.
 - With `wkly_allotment` greater than 0, the user's credits are reset to that value at the start of every
   week (they are replaced, not added to). The week starts on Sunday, or on Monday if `european.cal=true` in
@@ -228,6 +229,7 @@ The path rules `creditcheck`, `creditloss` and `creditlimit` are described on [P
 ## Deleting, purging and expiring users
 
 - `SITE DELUSER <user> [reason]` marks the user as deleted. The file stays and the user cannot log in.
+  Since 4.0.16 the connections and transfers of a deleted or purged user are closed as well.
   `SITE READD` restores the user.
 - `SITE PURGE` (or `SITE DELPURGE`) removes the user file for good.
 - `SITE SETEXPIRE <user> <yyyy-MM-dd>` sets an expiry date and `SITE REMOVEEXPIRE` removes it. A user whose date has passed
