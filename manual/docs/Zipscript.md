@@ -66,6 +66,8 @@ These keys decide which uploads are denied. They only apply to directories where
 
 The SFV-first and file restriction checks only run when `sfvfirst.required=true`. The refusal of a second `.sfv` and the `sfvdeny.subdir` check run regardless.
 
+An `.sfv` is listed with 0 bytes from the start of its upload, and it stays like that when its data connection does not work. `sfv.stuck.timeout` (4.0.18 and later) is the number of seconds after which such an upload is aborted when another user sends the `.sfv`, or is refused because the `.sfv` has to come first. The default is 5, also when the key is missing. 0 turns it off. An `.sfv` that already got data is left alone. Raise it when data connections need longer to start on your site.
+
 `sfvdeny.subdir` is meant for multi disc releases. When it is `true`, an `.sfv` is refused in a directory that already contains a subdirectory whose name matches `sfvdeny.subdir.include` (a regular expression). Paths matching `sfvdeny.subdir.exclude` (a regular expression matched against the full path of the file) are not affected.
 
 ## Race stats, status bar and missing files
